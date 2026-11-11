@@ -1,7 +1,28 @@
 [project]
-name = "vol-hmm"
+name = "vol_hmm"
 version = "0.1.0"
-description = "Add your description here"
+description = "A hidden Markov model inferring the latent volatility regime (two-state) from the FTSE 100 daily returns. Implemented from scratch in NumPy with out-of-sample evaluation."
 readme = "README.md"
+authors = [
+    { name = "Ben Holland Young", email = "82953917+chocolatebrioche@users.noreply.github.com" }
+]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.1.1",
+]
+
+[project.scripts]
+
+[build-system]
+requires = ["uv_build>=0.11.25,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hmmlearn>=0.3.3",
+    "pytest>=9.2.0",
+]
+
+
