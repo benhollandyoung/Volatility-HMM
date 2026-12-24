@@ -16,12 +16,12 @@ $$
 r_t = \log\left(\frac{P_t}{P_{t-1}}\right),
 $$
 
-where $P_t$ is the closing price on day $t$. We do this calculation as a pre-processing step on the whole dataset, before we do a train-test split. 
+where $P_t$ is thei closing price on day $t$. We do this calculation as a pre-processing step on the whole dataset, before we do a train-test split. 
 
 | Set      | Period                            | Use                           |
 |----------|-----------------------------------|-------------------------------|
-| Training | 1 January 2000 – 31 December 2018 | Fitting the model             |
-| Test     | 1 January 2019 – 31 July 2026     | Out-of-sample evaluation  |
+| Training (4799 rows) | 1 January 2000 – 31 December 2018 | Fitting the model             |
+| Test (1914 rows)    | 1 January 2019 – 31 July 2026     | Out-of-sample evaluation  |
 
 We drop days with no closing price and consecutive trading days are treated as one time step apart, even though there are weekends or holidays between them. The test period starts a year before COVID, so we can analyse if the forecasted probability of a turbulent state rose before the markets drastically fell. We will define this as whether the one-day lookahead forecast probability of turbulent exceeded 0.6 on at least five consecutive trading days between 1 January and 14 February 2020, since the crash occured only a few weeks later. I chose five days as my window since it's the length of the working week.
 
@@ -41,3 +41,4 @@ Clone the repository, then install using `uv sync`.
 
 ### Run
 Experiment not yet available. For now only a basic test is implemented. This can be run using `uv run pytest`. 
+
